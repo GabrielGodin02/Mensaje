@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta de Amor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top right, #ffdee9, #b5fffc);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      color: #333;
+    }
+
+    .carta {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+      max-width: 600px;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .carta h1 {
+      color: #ff69b4;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .carta p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -60%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .corazon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: flotar 8s linear infinite;
+    }
+
+    .corazon::before,
+    .corazon::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .corazon::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .corazon::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carta">
+    <h1>Te Amo Más de lo que las Palabras Pueden Decir</h1>
+   <p>
+  Mi amor, gracias por volver a mi vida. <br>
+  Gracias por devolverme mi razón de vivir, gracias por estar a mi lado. <br>
+  Te amo con toda mi alma. <br><br>
+  Desde ese día que dijimos “hola”, no sabía que iba a tener a mi lado a una gran mujer… mi alma gemela. <br>
+  Nunca dudes del amor que siento por ti, mi reina 🥺👑
+</p>
+  </div>
+
+  <script>
+    // Generar corazones flotantes
+    function crearCorazon() {
+      const corazon = document.createElement('div');
+      corazon.classList.add('corazon');
+      corazon.style.left = Math.random() * window.innerWidth + 'px';
+      corazon.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 10000);
+    }
+
+    setInterval(crearCorazon, 300);
+  </script>
+
+</body>
+</html>
